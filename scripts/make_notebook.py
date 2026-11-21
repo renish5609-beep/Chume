@@ -36,7 +36,8 @@ def main() -> None:
             "`submission.csv`.\n\n"
             "Hardware used for the reference run: 4 CPU cores, 15 GB RAM, no GPU. Feature build about 2 "
             "minutes per 4,439 chips with 4 workers; training about 3 minutes per seed (3 seeds). No internet access and no "
-            "external data or pretrained weights are needed for the final configuration."
+            "external data or pretrained weights are needed. CV folds come from a vendored copy of scikit-learn's "
+            "StratifiedGroupKFold, so they do not depend on the installed scikit-learn version."
         ),
         code(
             "import json, os, pathlib\n"
@@ -49,10 +50,15 @@ def main() -> None:
             "print(len(FILES), 'files written')"
         ),
         code(
-            "%cd /kaggle/working/chume\n"
+"%cd /kaggle/working/chume\n"
             "!pip install -q --no-deps --no-build-isolation -e .\n"
+            "import sys\n"
+            "# Import the package from src/ explicitly: /kaggle/working/chume itself would otherwise shadow it.\n"
+            "sys.path.insert(0, '/kaggle/working/chume/src')\n"
+            "for m in [m for m in sys.modules if m == 'chume' or m.startswith('chume.')]:\n"
+            "    del sys.modules[m]\n"
             "import glob\n"
-            "IN = sorted(glob.glob('/kaggle/input/*/train.csv'))[0].rsplit('/', 1)[0]\n"
+            "IN = sorted(glob.glob('/kaggle/input/**/train.csv', recursive=True))[0].rsplit('/', 1)[0]\n"
             "print('input dir', IN)"
         ),
         code(

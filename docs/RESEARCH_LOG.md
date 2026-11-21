@@ -127,3 +127,16 @@ All rows: 3 seeds, `python -m chume.experiment` (docs/EXPERIMENTS.md).
 | Date | Submission | CV (3 seeds) | Public LB |
 |---|---|---|---|
 | 2026-11-19 | Pick B (conservative): LGBM only, gate w <= 1.0, 3-seed avg | 0.91979 | 1.13004 |
+
+## 2026-11-21 — Kaggle notebook verified on Kaggle
+
+- Pushed `notebooks/chume_kaggle.ipynb` as a private notebook (renishjoshi/chume-obscura) attached to the
+  `obscura` competition.
+  - v1 failed: `/kaggle/working/chume` shadowed the package. Fixed with an explicit `src/` path.
+  - v2 ran, but gave CV 0.91034 and predictions up to 0.50 off the submitted file. Kaggle's scikit-learn
+    shuffled StratifiedGroupKFold differently: only 20% of rows were in the same fold.
+  - v3 tried pinning versions with pip, but internet is not available to this account.
+- Fix: `src/chume/cv.py` now uses a vendored copy of scikit-learn 1.9.1's StratifiedGroupKFold. Locally it
+  gives fold assignments identical to all earlier runs (seeds 42, 7, 2026), so no reported number changes.
+- v4 on Kaggle: CV 0.91155 / 0.91309 / 0.91291 (mean 0.91252 ± 0.00069), folds identical, predictions
+  within 2e-6 of the submitted Pick A file. Runtime about 12.5 min.

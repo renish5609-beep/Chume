@@ -5,10 +5,11 @@ subtitle: "OBSCURA Satellite AI Research Challenge — research write-up"
 
 # 1. Project and team information
 
-- Team name on Kaggle: **[team to fill]**
+- Team name on Kaggle: Renish Joshi
 - Members (name, university, Kaggle username): **[team to fill]**
-- Kaggle team / profile URL: **[team to fill]**
-- Code: **[GitHub URL, code only]** / **[Kaggle notebook URL]** (`notebooks/chume_kaggle.ipynb`)
+- Kaggle team / profile URL: https://www.kaggle.com/renishjoshi
+- Code: https://github.com/renish5609-beep/chume (code only) / https://www.kaggle.com/code/renishjoshi/chume-obscura
+  (private Kaggle notebook, `notebooks/chume_kaggle.ipynb`)
 - Final private leaderboard MCRMSE / rank: **[fill after Nov 28]**
 
 # 2. Problem understanding
@@ -255,12 +256,15 @@ public split (1.130) despite the worst CV of the three, although we did not sele
 - **Runtime:** feature build about 2 min per pass; Pick A about 1 min per seed; full `run_all.sh` about
   1 hour.
 - **Kaggle notebook** (`notebooks/chume_kaggle.ipynb`): embeds the package source, rebuilds features from
-  `/kaggle/input/obscura` and trains Pick A over the three seeds. Checked locally to reproduce the
-  submitted file exactly (max abs diff 0.0) in 3 min 52 s.
+  the competition input and trains Pick A over the three seeds. Private Kaggle notebook
+  https://www.kaggle.com/code/renishjoshi/chume-obscura: run on Kaggle (CPU, no internet, about 12.5 min), it
+  reproduced the submitted Pick A file (same folds, CV 0.91252, predictions within 2e-6). The CV splitter is a
+  vendored copy of scikit-learn 1.9.1's StratifiedGroupKFold, so folds do not depend on the installed
+  scikit-learn version.
 - **Disclosures:**
-  - Libraries: numpy, pandas, pyarrow, scikit-learn, SciPy, LightGBM, CatBoost, rasterio/tifffile,
+  - Libraries: numpy, pandas, pyarrow, scikit-learn, SciPy, LightGBM, rasterio/tifffile,
     matplotlib, PyYAML, joblib.
-  - Tested but not in the final submissions: PyTorch, timm and the pretrained SSL4EO-S12 ResNet50 MoCo
+  - Tested but not in the final submissions: CatBoost (row 14 and the earlier Pick B), PyTorch, timm and the pretrained SSL4EO-S12 ResNet50 MoCo
     checkpoint (`resnet50_sentinel2_all_moco`, published by TorchGeo on Hugging Face).
   - The final submissions use no pretrained models. No external data was used.
 - **Rules compliance:** no external data; no attempt to identify sites, locations or dates; no

@@ -56,8 +56,11 @@ seed, Pick B ~1 min per seed, the full `run_all.sh` about 1 hour (mostly the ful
 
 Kaggle: `notebooks/chume_kaggle.ipynb` is self-contained (the package source is embedded; generate it with
 `python scripts/make_notebook.py`). It reads `/kaggle/input/obscura`, rebuilds features, trains Pick A over
-the three seeds and writes `submission.csv`. Checked locally against the submitted file: identical
-predictions, 3 min 52 s end to end on 4 CPUs.
+the three seeds and writes `submission.csv`. Private Kaggle version:
+https://www.kaggle.com/code/renishjoshi/chume-obscura. Its version 4 run on Kaggle reproduced the submitted
+Pick A file (same folds, CV 0.91252, predictions within 2e-6) in about 12.5 min, CPU only, no internet. CV
+folds come from a vendored copy of scikit-learn's StratifiedGroupKFold (`src/chume/cv.py`), because Kaggle's
+scikit-learn version assigned folds differently.
 
 ## Layout
 

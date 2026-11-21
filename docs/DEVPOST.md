@@ -3,8 +3,10 @@
 **Chume** predicts five blocked atmospheric columns (CH4, NO2, CO, aerosol index, fire/flare activity)
 around unseen industrial facilities from Sentinel-2 chips and auxiliary weather and terrain features.
 
-**Key idea:** plumes come from point sources and are carried by wind. Instead of describing the whole
-scene, Chume measures a compact set of physics features:
+**Key idea:** at a new site, a small set of physics features transfers better than a full description of
+the scene. We started from the idea that wind carries plumes downwind, but a random-wind-angle control
+found no signal in the wind direction (0.9225 vs 0.9217 CV, within noise). What does carry signal is a
+compact set of direction-free physics features:
 
 - thermal-anomaly and hot-pixel signals (TAI, B12/B8A) for flares;
 - the B12/B11 methane ratio's core-vs-ring contrast;
@@ -13,10 +15,8 @@ scene, Chume measures a compact set of physics features:
 Targets are modelled in signed-log space. A leak-free nested cross-target chain lets each gas borrow
 strength from the others.
 
-We also tested the hypothesis that *downwind-minus-upwind* contrasts carry the signal. A random-wind-angle
-control showed they do not on this data (0.9225 vs 0.9217 CV, within noise). The gain comes from compact,
-transferable physics features: using 66 of them instead of ~470 cut CV error by 0.015. Dropping
-site-fingerprint terrain features (adversarial AUC 0.997) helped too.
+Using 66 of these features instead of ~470 cut CV error by 0.015. Dropping site-fingerprint terrain
+features (adversarial AUC 0.997) helped too.
 
 **Validation:** site-grouped cross-validation repeated over 3 seeds, with nested blending, a
 random-wind-angle control, and adversarial validation.
@@ -27,7 +27,9 @@ picks (baseline 1.1550). The ~0.22 CV-to-LB gap comes from test sites that diffe
 (adversarial AUC 0.98 even on the final features), not only as individual new facilities. Private LB [fill after Nov 28].
 See the research PDF for ablations, figures and limitations.
 
-**Built with:** Python, LightGBM, CatBoost, scikit-learn, SciPy, pandas, rasterio, matplotlib. PyTorch,
+**Built with:** Python, LightGBM, scikit-learn, SciPy, pandas, rasterio, matplotlib. CatBoost, PyTorch,
 timm and the SSL4EO-S12 pretrained encoder were tested but are not used in the final submissions.
 
-**Links:** Kaggle profile/team [ ], code [ ], notebook [ ].
+**Links:** Kaggle profile https://www.kaggle.com/renishjoshi (team "Renish Joshi"), code
+https://github.com/renish5609-beep/chume, notebook https://www.kaggle.com/code/renishjoshi/chume-obscura
+(private).
